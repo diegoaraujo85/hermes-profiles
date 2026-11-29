@@ -1,0 +1,50 @@
+# Hermes profile internals — never commit
+*.env
+*.log
+**/venv/
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/state.db
+**/state.db-wal
+**/state.db-shm
+**/.hermes_cache/
+**/node_modules/
+**/.DS_Store
+
+# Hermes runtime directories
+**/cache/
+**/logs/
+**/sessions/
+**/memories/
+**/skills/
+**/plugins/
+**/cron/
+**/runtime/
+**/platforms/
+**/hooks/
+**/pairing/
+**/lsp/
+**/backups/
+**/disk-cleanup/
+**/audio_cache/
+**/image_cache/
+**/plugin-data/
+**/plugin-update-checks/
+**/workers/
+**/worker-outboxes/
+**/home/
+# Config/state files with runtime data
+**/projects.db
+**/processes.json
+**/processes.json.lock
+**/gateway.lock
+**/context_length_cache.yaml
+**/context_length_cache.yaml.lock
+**/.mcp-discovery.lock
+**/.skills_prompt_snapshot.json
+
+# Keep only: SOUL.md, config.yaml, profile.yaml
+!**/SOUL.md
+!**/config.yaml
+!**/profile.yaml

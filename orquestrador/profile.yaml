@@ -1,0 +1,4 @@
+description: Orquestrador de desenvolvimento. Decompõe metas em tarefas de 
+  kanban, roteia para perfis especializados, não escreve código nem acessa 
+  terminal.
+description_auto: false
