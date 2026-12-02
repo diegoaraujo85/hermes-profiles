@@ -2,8 +2,8 @@ model:
   # default: nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b
   default: omni-combo
   provider: custom
-  base_url: http://instance-20260530-1421:20128/v1
-  api_key: ${HERMES_CUSTOM_INSTANCE_20260530_1421_20128_42DEF2F8_API_KEY}
+  base_url: ${OMNIROUTE_BASE_URL}
+  api_key: ${OMNIROUTE_API_KEY}
   api_mode: chat_completions
 fallback_providers:
   - google/gemini-2.0-flash
@@ -610,8 +610,8 @@ webapp:
   host: 0.0.0.0
 custom_providers:
   - name: omniroute-vps
-    base_url: http://instance-20260530-1421:20128/v1
-    key_env: HERMES_CUSTOM_INSTANCE_20260530_1421_20128_42DEF2F8_API_KEY
+    base_url: ${OMNIROUTE_BASE_URL}
+    key_env: OMNIROUTE_API_KEY
     model: nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b
     models:
       auto/best-coding: {}

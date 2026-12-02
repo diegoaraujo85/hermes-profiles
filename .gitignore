@@ -44,6 +44,7 @@
 **/.mcp-discovery.lock
 **/.skills_prompt_snapshot.json
 
+**/*.lock
 # Keep only: SOUL.md, config.yaml, profile.yaml
 !**/SOUL.md
 !**/config.yaml
