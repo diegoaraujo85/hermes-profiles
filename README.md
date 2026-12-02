@@ -1,38 +1,38 @@
-# Hermes Agent Perfis
+# Hermes Agent Profiles
 
-Repositório dos perfis do Hermes Agent usados para orquestração de desenvolvimento via Kanban.
+Hermes Agent profiles for Kanban-orchestrated software development.
 
-## Perfis incluídos
+## Included profiles
 
-| Perfil | Papel |
-|--------|-------|
-| `orquestrador` | Orquestrador do Kanban — decompõe metas em tarefas, roteia para especialistas, não executa código |
-| `backend-dev` | Engenheiro de backend — APIs, banco de dados, integrações |
-| `frontend-dev` | Engenheiro de frontend — interfaces, consumo de API, componentes |
-| `qa-engineer` | Engenheiro de QA — testes, validação de comportamento, qualidade |
-| `devops-engineer` | DevOps — Docker, PostgreSQL, CI/CD, variáveis de ambiente, deploy |
-| `ui-ux-designer` | Designer de UI/UX — wireframes, design system, prototipagem, acessibilidade |
-| `stakeholder` | Stakeholder do produto — visão, priorização, critérios de aceite, validação de entregas |
-| `dev-fullstack-senior` | Fullstack sênior — análise de arquitetura, refatoração, revisão técnica |
-| `pentester` | Pentester — testes de intrusão, superfície de ataque, relatórios de vulnerabilidade |
+| Profile | Role |
+|---------|------|
+| `orchestrator` | Kanban orchestrator — decomposes goals into tasks, routes to specialists, does not write code |
+| `backend-dev` | Backend engineer — APIs, databases, integrations |
+| `frontend-dev` | Frontend engineer — interfaces, API consumption, components |
+| `qa-engineer` | QA engineer — testing, behavior validation, quality |
+| `devops-engineer` | DevOps — Docker, PostgreSQL, CI/CD, environment variables, deploy |
+| `ui-ux-designer` | UI/UX designer — wireframes, design system, prototyping, accessibility |
+| `stakeholder` | Product stakeholder — vision, prioritization, acceptance criteria, delivery validation |
+| `dev-fullstack-senior` | Senior fullstack — architecture analysis, refactoring, technical review |
+| `pentester` | Pentester — intrusion testing, attack surface, vulnerability reports |
 
-## Como usar
+## How to use
 
-Cada perfil tem seu próprio `SOUL.md` (identidade, princípios, regras de handoff) e `config.yaml` (toolsets habilitados).
+Each profile has its own `SOUL.md` (identity, principles, handoff rules) and `config.yaml` (enabled toolsets).
 
-Exemplo de uso via CLI:
+Example CLI usage:
 
 ```powershell
-hermes kanban create "Criar tela de login" --tenant meu-projeto --assignee frontend-dev
-hermes -p backend-dev chat -q "Implementar endpoint POST /auth/login"
+hermes kanban create "Create login screen" --tenant my-project --assignee frontend-dev
+hermes -p backend-dev chat -q "Implement POST /auth/login endpoint"
 ```
 
-## Regra de parent-gating
+## Parent-gating rule
 
-Todas as decomposições de tarefas devem usar `--parent` / `kanban_link` para encadear dependências. Card filho só sai de `todo` quando o pai chega a `done`, garantindo execução sequencial (1 card por vez).
+All task decompositions must use `--parent` / `kanban_link` to chain dependencies. A child card only leaves `todo` when the parent reaches `done`, guaranteeing sequential execution (one card at a time).
 
-## Local dos perfis no Hermes
+## Hermes profiles location
 
-`C:\Users\Diego\AppData\Local\hermes\profiles\<nome>\`
+`C:\Users\Diego\AppData\Local\hermes\profiles\<name>\`
 
-Este repositório é uma cópia de backup/versionamento desses perfis.
+This repository is a backup/versioning copy of those profiles.

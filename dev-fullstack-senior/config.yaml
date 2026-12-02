@@ -521,10 +521,7 @@ plugins:
       enabled: true
       reason: 'its dependencies could not be prepared, twice: uv lock exited 2: error: Two workspace members are both named `print3d`: `C:\Users\Diego\AppData\Local\hermes\installs\60b283b448bfb72c\environments\6734e0539e4240879b200a9c1cf8d91d\workspace\plugin-sources\print3d-931b004e6582ddee` and `C:\Users\Diego\'
 mcp_servers:
-  blender:
-    command: C:\Users\Diego\.local\bin\blender-mcp.exe
-    args: []
-    enabled: true
+  disabled: []
 
 # ── Fallback Model ────────────────────────────────────────────────────
 # Automatic provider failover when primary is unavailable.
