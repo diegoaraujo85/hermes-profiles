@@ -1,6 +1,7 @@
 model:
   # default: nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b
-  default: omni-combo
+  default: nvidia/nemotron-3-ultra-550b-a55b
+  fallback: moonshotai/kimi-k3.1-pro
   provider: custom
   base_url: ${OMNIROUTE_BASE_URL}
   api_key: ${OMNIROUTE_API_KEY}
@@ -255,10 +256,7 @@ display:
   tool_progress: all
   in_app_tips: false
   in_app_tours: false
-dashboard:
-  
-  
-  theme: default
+dashboard:theme: default
   show_token_analytics: false
   oauth:
     client_id: ''
@@ -512,7 +510,7 @@ secrets:
 paste_collapse_threshold: 5
 paste_collapse_threshold_fallback: 5
 paste_collapse_char_threshold: 2000
-_config_version: 53
+_config_version: 56
 plugins:
   enabled:
     - bot-forge
@@ -521,6 +519,13 @@ plugins:
     - security-guidance
     - print3d
   disabled: []
+mcp_servers:
+  blender:
+    command: uvx
+    args:
+      - blender-mcp
+    enabled: true
+
 # ── Fallback Model ────────────────────────────────────────────────────
 # Automatic provider failover when primary is unavailable.
 # Uncomment and configure to enable. Triggers on rate limits (429),
@@ -604,7 +609,7 @@ webapp:
 custom_providers:
   - name: omniroute-vps
     base_url: ${OMNIROUTE_BASE_URL}
-    key_env: OMNIROUTE_API_KEY
+    key_env: HERMES_CUSTOM_INSTANCE_20260530_1421_20128_42DEF2F8_API_KEY
     model: nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b
     models:
       auto/best-coding: {}

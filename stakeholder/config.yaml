@@ -1,6 +1,7 @@
 model:
   # default: nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b
-  default: omni-combo
+  default: moonshotai/kimi-k3.1-pro
+  fallback: nvidia/nemotron-3.5-super-vl-120b-a12b
   provider: custom
   base_url: ${OMNIROUTE_BASE_URL}
   api_key: ${OMNIROUTE_API_KEY}
@@ -250,10 +251,7 @@ display:
   tool_progress: all
   in_app_tips: false
   in_app_tours: false
-dashboard:
-  
-  
-  theme: default
+dashboard:theme: default
   show_token_analytics: false
   oauth:
     client_id: ''
@@ -507,7 +505,7 @@ secrets:
 paste_collapse_threshold: 5
 paste_collapse_threshold_fallback: 5
 paste_collapse_char_threshold: 2000
-_config_version: 53
+_config_version: 56
 plugins:
   enabled:
     - bot-forge
@@ -519,10 +517,7 @@ plugins:
   disabled_by_update:
     print3d:
       enabled: true
-      reason: 'its dependencies could not be prepared, twice: uv lock exited 2: error: Two workspace members are both named `print3d`: `C:\Users\Diego\AppData\Local\hermes\installs\60b283b448bfb72c\environments\0f364b376987430ba7d4c1c2369d327a\workspace\plugin-sources\print3d-42df945940ae9d6c` and `C:\Users\Diego\'
-mcp_servers:
-  disabled: []
-
+      reason: 'its dependencies could not be prepared, twice: uv lock exited 2: error: Two workspace members are both named `print3d`: `C:\Users\Diego\AppData\Local\hermes\installs\60b283b448bfb72c\environments\ed5fa1c699a244d5b85b8e2312465070\workspace\plugin-sources\print3d-42df945940ae9d6c` and `C:\Users\Diego\'
 # ── Fallback Model ────────────────────────────────────────────────────
 # Automatic provider failover when primary is unavailable.
 # Uncomment and configure to enable. Triggers on rate limits (429),
@@ -606,7 +601,7 @@ webapp:
 custom_providers:
   - name: omniroute-vps
     base_url: ${OMNIROUTE_BASE_URL}
-    key_env: OMNIROUTE_API_KEY
+    key_env: HERMES_CUSTOM_INSTANCE_20260530_1421_20128_42DEF2F8_API_KEY
     model: nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b
     models:
       auto/best-coding: {}
