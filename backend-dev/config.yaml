@@ -256,7 +256,8 @@ display:
   tool_progress: all
   in_app_tips: false
   in_app_tours: false
-dashboard:theme: default
+dashboard:
+  theme: default
   show_token_analytics: false
   oauth:
     client_id: ''
