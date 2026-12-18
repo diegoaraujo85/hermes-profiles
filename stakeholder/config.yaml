@@ -5,6 +5,8 @@ model:
   provider: custom
   base_url: ${OMNIROUTE_BASE_URL}
   api_key: ${OMNIROUTE_API_KEY}
+  base_url: ${OMNIROUTE_BASE_URL}
+  api_key: ${OMNIROUTE_API_KEY}
   api_mode: chat_completions
 fallback_providers:
   - google/gemini-2.0-flash
@@ -113,7 +115,6 @@ openrouter:
 bedrock:
   region: ''
   discovery:
-    enabled: true
     provider_filter: []
     refresh_interval: 3600
   guardrail:
@@ -245,7 +246,6 @@ display:
     cli:
       show_reasoning: true
   runtime_footer:
-    enabled: true
     fields: [model, context_pct]
   copy_shortcut: auto
   tool_progress: all
@@ -317,6 +317,7 @@ voice:
   beep_enabled: true
   silence_threshold: 200
   silence_duration: 3
+  voice_chat_mode: chained
 human_delay:
   mode: 'off'
   min_ms: 800
@@ -337,7 +338,6 @@ delegation:
   api_key: ''
   api_mode: ''
   inherit_mcp_toolsets: true
-  max_iterations: 250
   child_timeout_seconds: 600
   reasoning_effort: ''
   max_concurrent_children: 10
@@ -362,7 +362,6 @@ curator:
   archive_after_days: 30
   prune_builtins: true
   backup:
-    enabled: true
     keep: 5
 timezone: ''
 approvals:
@@ -419,7 +418,6 @@ logging:
   max_size_mb: 5
   backup_count: 3
   memory_monitor:
-    enabled: true
     interval_seconds: 300
 model_catalog:
   enabled: true
@@ -506,19 +504,20 @@ secrets:
 paste_collapse_threshold: 5
 paste_collapse_threshold_fallback: 5
 paste_collapse_char_threshold: 2000
-_config_version: 56
+_config_version: 59
 plugins:
   enabled:
     - bot-forge
     - disk-cleanup
+    - google
+    - hermes-mobile-app-connector
+    - print3d
+    - qqbot
     - rtk-rewrite
     - security-guidance
-  disabled:
-    - print3d
-  disabled_by_update:
-    print3d:
-      enabled: true
-      reason: 'its dependencies could not be prepared, twice: uv lock exited 2: error: Two workspace members are both named `print3d`: `C:\Users\Diego\AppData\Local\hermes\installs\60b283b448bfb72c\environments\ed5fa1c699a244d5b85b8e2312465070\workspace\plugin-sources\print3d-42df945940ae9d6c` and `C:\Users\Diego\'
+    - weixin
+  disabled: []
+
 # ── Fallback Model ────────────────────────────────────────────────────
 # Automatic provider failover when primary is unavailable.
 # Uncomment and configure to enable. Triggers on rate limits (429),
@@ -706,3 +705,8 @@ custom_providers:
       nvidia/tacotron2: {}
       nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b: {}
     models_discovered: true
+_default_plugins_installed:
+  - google
+  - hermes-mobile-app-connector
+  - qqbot
+  - weixin
